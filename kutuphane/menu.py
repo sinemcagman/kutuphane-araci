@@ -18,7 +18,12 @@ def menu_calistir(veri: KutuphaneVerisi, bugun: date) -> None:
     """Sec -> islem -> tekrar. 0 girilene kadar doner."""
     while True:
         print(MENU)
-        secim = input("Seciminiz: ").strip()
+        try:
+            secim = input("Seciminiz: ").strip()
+        except (EOFError, KeyboardInterrupt):
+            # Ctrl+C / Ctrl+Z ile cikinca program cokmesin
+            print("\nCikiliyor.")
+            break
 
         if secim == "1":
             print(rapor.gecikenler_metni(veri, bugun))
