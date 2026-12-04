@@ -8,6 +8,7 @@ from kutuphane.cekirdek import (
     ceza_hesapla,
     gecikenler,
     gecikme_gunu,
+    tarihe_gore_suz,
     uye_toplam_ceza,
 )
 from kutuphane.model import Odunc
@@ -66,3 +67,15 @@ def test_uye_toplam_ceza():
     ]
     assert uye_toplam_ceza(oduncler, "U01", BUGUN) == Decimal("60.00")
     assert uye_toplam_ceza(oduncler, "U99", BUGUN) == Decimal("0.00")
+
+
+def test_tarihe_gore_suz():
+    oduncler = [
+        Odunc("U01", "K01", date(2026, 11, 1)),
+        Odunc("U02", "K02", date(2026, 11, 1), date(2026, 11, 25)),   # 20.11'de henuz iade edilmemis
+        Odunc("U03", "K03", date(2026, 11, 22)),                      # 20.11'de daha alinmamis
+    ]
+    sonuc = tarihe_gore_suz(oduncler, date(2026, 11, 20))
+    assert [o.uye_id for o in sonuc] == ["U01", "U02"]
+    assert sonuc[1].iade_edildi is False
+    assert len(gecikenler(sonuc, date(2026, 11, 20))) == 2

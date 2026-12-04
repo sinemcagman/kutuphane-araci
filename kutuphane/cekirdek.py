@@ -42,6 +42,19 @@ def gecikenler(oduncler: list[Odunc], bugun: date) -> list[Odunc]:
     return sonuc
 
 
+def tarihe_gore_suz(oduncler: list[Odunc], bugun: date) -> list[Odunc]:
+    """Verilen gunu 'bugun' kabul eder: o gunden sonra alinanlari atar,
+    o gunden sonra iade edilenleri o gun icin hala uyede sayar."""
+    sonuc = []
+    for o in oduncler:
+        if o.alis_tarihi > bugun:
+            continue
+        if o.iade_tarihi is not None and o.iade_tarihi > bugun:
+            o = Odunc(o.uye_id, o.kitap_id, o.alis_tarihi)
+        sonuc.append(o)
+    return sonuc
+
+
 def uye_toplam_ceza(oduncler: list[Odunc], uye_id: str, bugun: date) -> Decimal:
     """Bir uyenin butun odunc kayitlarindan gelen toplam ceza."""
     toplam = Decimal("0.00")
