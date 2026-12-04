@@ -5,8 +5,17 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from kutuphane.cekirdek import gecikenler, gecikme_gunu, odunc_cezasi
+from kutuphane.cekirdek import gecikenler, gecikme_gunu, odunc_cezasi, uye_toplam_ceza
 from kutuphane.veri import KutuphaneVerisi
+
+
+def uye_ceza_metni(veri: KutuphaneVerisi, uye_id: str, bugun: date) -> str:
+    """Tek bir uyenin toplam cezasini yazi olarak dondurur."""
+    uye_id = uye_id.strip().upper()
+    if uye_id not in veri.uyeler:
+        return f"'{uye_id}' numarali uye bulunamadi."
+    toplam = uye_toplam_ceza(veri.oduncler, uye_id, bugun)
+    return f"{veri.uyeler[uye_id]} -> toplam ceza: {toplam} TL"
 
 
 def geciken_satirlari(veri: KutuphaneVerisi, bugun: date) -> list[dict]:
